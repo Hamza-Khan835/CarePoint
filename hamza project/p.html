@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint Mini Clinic | Appointments</title>
+  <link rel="stylesheet" href="p.css">
+  <script src="p.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CarePoint home">
+      <span class="brand-mark">+</span>
+      <span>CarePoint <small>MINI CLINIC</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#doctors">Our doctors</a>
+      <a href="#book">Book a visit</a>
+      <a href="#history">My appointments</a>
+      <a href="#schedule">Doctor schedule</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR HEALTH, MADE SIMPLE</p>
+        <h1>A little care goes<br> a long way.</h1>
+        <p>Choose a doctor, find a time that works, and book your clinic visit in just a few steps.</p>
+        <a class="button button-light" href="#book">Book an appointment <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-icon" aria-hidden="true">♡</div>
+        <p class="hero-card-label">HERE FOR YOU</p>
+        <h2>Friendly care.<br>Convenient visits.</h2>
+        <p>Meet our doctors and book a time that fits your day.</p>
+        <span class="open-label"><span></span> Appointments available</span>
+      </div>
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+    </section>
+
+    <section class="section doctors-section" id="doctors">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE PEOPLE WHO CARE</p>
+          <h2>Meet our doctors</h2>
+        </div>
+        <p>Experienced, friendly doctors ready to help you feel your best.</p>
+      </div>
+      <div class="doctor-grid" id="doctor-list">
+        <p class="loading-message">Loading our doctors…</p>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="book">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TAKE THE NEXT STEP</p>
+          <h2>Book your visit</h2>
+        </div>
+        <p>Pick a doctor and date to see the appointment times still available.</p>
+      </div>
+      <div class="booking-layout">
+        <form class="panel booking-form" id="booking-form">
+          <h3>Your details</h3>
+          <p class="panel-intro">We’ll use these details to keep your booking together.</p>
+          <label for="patient-name">Full name</label>
+          <input id="patient-name" name="patient_name" type="text" maxlength="80" placeholder="e.g. Alex Morgan" required>
+          <label for="patient-phone">Phone number</label>
+          <input id="patient-phone" name="patient_phone" type="tel" maxlength="20" placeholder="e.g. 0300 1234567" required>
+          <label for="booking-doctor">Choose a doctor</label>
+          <select id="booking-doctor" name="doctor_id" required>
+            <option value="">Select a doctor</option>
+          </select>
+          <label for="booking-date">Choose a date</label>
+          <input id="booking-date" name="appointment_date" type="date" required>
+          <fieldset class="slot-fieldset">
+            <legend>Available time slots</legend>
+            <p class="slot-help">Choose one available time. Booked times are disabled.</p>
+            <div class="slot-list" id="slot-list" aria-live="polite">
+              <span class="loading-message">Select a doctor and date first.</span>
+            </div>
+          </fieldset>
+          <input id="selected-slot" name="appointment_time" type="hidden">
+          <p class="form-message" id="booking-message" role="status"></p>
+          <button class="button button-primary submit-button" type="submit">Confirm appointment <span aria-hidden="true">→</span></button>
+        </form>
+
+        <aside class="booking-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p class="eyebrow">A QUICK NOTE</p>
+          <h3>Your visit, your time.</h3>
+          <p>Once a time is booked, it won’t be available for another patient with that doctor on the same day.</p>
+          <div class="note-divider"></div>
+          <p class="note-small">Need to check a booking? Your appointment history is just below.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section lower-section" id="history">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR VISITS IN ONE PLACE</p>
+          <h2>Appointment history</h2>
+        </div>
+        <p>Enter the phone number used for your booking to find your visits.</p>
+      </div>
+      <div class="panel">
+        <form id="history-form" class="inline-form">
+          <div>
+            <label for="history-phone">Patient phone number</label>
+            <input id="history-phone" type="tel" maxlength="20" placeholder="Enter your phone number" required>
+          </div>
+          <button class="button button-primary" type="submit">Find appointments</button>
+        </form>
+        <p class="form-message" id="history-message" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Patient</th></tr>
+            </thead>
+            <tbody id="history-results">
+              <tr><td class="empty-cell" colspan="4">Search by phone number to see your appointments.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="schedule">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN YOUR DAY</p>
+          <h2>Doctor schedule</h2>
+        </div>
+        <p>See which visits are booked for a doctor on a particular date.</p>
+      </div>
+      <div class="panel">
+        <form id="schedule-form" class="inline-form schedule-controls">
+          <div>
+            <label for="schedule-doctor">Doctor</label>
+            <select id="schedule-doctor" required><option value="">Select a doctor</option></select>
+          </div>
+          <div>
+            <label for="schedule-date">Date</label>
+            <input id="schedule-date" type="date" required>
+          </div>
+          <button class="button button-primary" type="submit">View schedule</button>
+        </form>
+        <p class="form-message" id="schedule-message" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Patient</th><th>Phone</th></tr>
+            </thead>
+            <tbody id="schedule-results">
+              <tr><td class="empty-cell" colspan="3">Choose a doctor and date to view the schedule.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">+</span><span>CarePoint <small>MINI CLINIC</small></span></a>
+    <p>Simple appointments. Thoughtful care.</p>
+    <span>© 2026 CarePoint Mini Clinic</span>
+  </footer>
+</body>
+</html>
